@@ -1,7 +1,7 @@
 version: 2.1
 
 orbs:
-  python: circleci/python@1.2
+  python: circleci/python@4.0.1
 
 workflows:
   build:
@@ -32,7 +32,7 @@ jobs:
       - run:
           name: Build and validate
           command: |
-            sudo apt-get update && sudo apt-get install -y gdal-bin
+            sudo apt-get update && sudo apt-get install -y gdal-bin libjpeg-dev
             python3 -m venv /home/circleci/venv
             . /home/circleci/venv/bin/activate
             pip install wheel
@@ -46,6 +46,7 @@ jobs:
             cd us
             cp url_shortener/.circleci/circle_settings.py us/settings.py
             cp url_shortener/.circleci/circle_urls.py us/urls.py
+            git clone https://github.com/bric-digital/Docker-Utils-Django.git docker_utils
             python manage.py migrate
             python manage.py test
             cp url_shortener/.pylintrc .
@@ -79,7 +80,7 @@ jobs:
       - run:
           name: Build and validate
           command: |
-            sudo apt-get update && sudo apt-get install -y gdal-bin
+            sudo apt-get update && sudo apt-get install -y gdal-bin libjpeg-dev
             python3 -m venv /home/circleci/venv
             . /home/circleci/venv/bin/activate
             pip install wheel
@@ -93,6 +94,7 @@ jobs:
             cd us
             cp url_shortener/.circleci/circle_settings.py us/settings.py
             cp url_shortener/.circleci/circle_urls.py us/urls.py
+            git clone https://github.com/bric-digital/Docker-Utils-Django.git docker_utils
             python manage.py migrate
             python manage.py test
             cp url_shortener/.pylintrc .
@@ -126,7 +128,7 @@ jobs:
       - run:
           name: Build and validate
           command: |
-            sudo apt-get update && sudo apt-get install -y gdal-bin
+            sudo apt-get update && sudo apt-get install -y gdal-bin libjpeg-dev
             python3 -m venv /home/circleci/venv
             . /home/circleci/venv/bin/activate
             pip install wheel
@@ -140,6 +142,7 @@ jobs:
             cd us
             cp url_shortener/.circleci/circle_settings.py us/settings.py
             cp url_shortener/.circleci/circle_urls.py us/urls.py
+            git clone https://github.com/bric-digital/Docker-Utils-Django.git docker_utils
             python manage.py migrate
             python manage.py test
             cp url_shortener/.pylintrc .
@@ -173,7 +176,7 @@ jobs:
       - run:
           name: Build and validate
           command: |
-            sudo apt-get update && sudo apt-get install -y gdal-bin
+            sudo apt-get update && sudo apt-get install -y gdal-bin libjpeg-dev
             python3 -m venv /home/circleci/venv
             . /home/circleci/venv/bin/activate
             pip install wheel
@@ -187,6 +190,7 @@ jobs:
             cd us
             cp url_shortener/.circleci/circle_settings.py us/settings.py
             cp url_shortener/.circleci/circle_urls.py us/urls.py
+            git clone https://github.com/bric-digital/Docker-Utils-Django.git docker_utils
             python manage.py migrate
             python manage.py test
             cp url_shortener/.pylintrc .
@@ -220,7 +224,7 @@ jobs:
       - run:
           name: Build and validate
           command: |
-            sudo apt-get update && sudo apt-get install -y gdal-bin
+            sudo apt-get update && sudo apt-get install -y gdal-bin libjpeg-dev
             python3 -m venv /home/circleci/venv
             . /home/circleci/venv/bin/activate
             pip install wheel
@@ -234,6 +238,7 @@ jobs:
             cd us
             cp url_shortener/.circleci/circle_settings.py us/settings.py
             cp url_shortener/.circleci/circle_urls.py us/urls.py
+            git clone https://github.com/bric-digital/Docker-Utils-Django.git docker_utils
             python manage.py migrate
             python manage.py test
             cp url_shortener/.pylintrc .
@@ -267,7 +272,7 @@ jobs:
       - run:
           name: Build and validate
           command: |
-            sudo apt-get update && sudo apt-get install -y gdal-bin
+            sudo apt-get update && sudo apt-get install -y gdal-bin libjpeg-dev
             virtualenv /home/circleci/venv
             . /home/circleci/venv/bin/activate
             pip install wheel
@@ -281,6 +286,7 @@ jobs:
             cd us
             cp url_shortener/.circleci/circle_settings.py us/settings.py
             cp url_shortener/.circleci/circle_urls.py us/urls.py
+            git clone https://github.com/bric-digital/Docker-Utils-Django.git docker_utils
             python manage.py migrate
             python manage.py test
             cp url_shortener/.pylintrc .
